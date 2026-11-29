@@ -1,9 +1,13 @@
 # Chris King
 
-> Austin, TX. Doctor of Physical Therapy turned growth analytics. Finds the leverage in performance data and turns it into the few moves that drive growth. Builds data systems, scenario models and AI-enabled automation.
+> Austin, TX. Physical therapist turned growth analyst. Examines a business the way a clinician examines a whole patient: listens first, checks every system that touches the problem, traces the symptom to its source, and prescribes a fix with a measurable goal. Builds data systems, scenario models and AI-enabled automation.
 
 ## Pages
-- [Home](https://chris-king.pages.dev/): what I'm building now, projects, notes, path
+- [Home](https://chris-king.pages.dev/): how I work, case studies, path, projects, notes
+
+## How I work
+- Five steps: listen, examine, diagnose, prescribe, re-assess
+- The exam pairs a patient's systems with a business's: body and numbers, mind and people, environment and operations, goals, history
 
 ## Projects
 - Stratify Performance Lab: a coaching app for busy executives, built around a 60-second movement screen (live demo)
