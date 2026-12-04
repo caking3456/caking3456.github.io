@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13294b">
 <title>Chris King</title>
 <meta name="description" content="Chris King trained as a Doctor of Physical Therapy, ran clinical operations in healthcare, and now finds why an office or business line underperforms. Austin, TX.">
 <link rel="canonical" href="https://chris-king.pages.dev/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Profile for AI agents">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,6 +50,7 @@ body{
   background:var(--white);color:var(--carbon);
   font-family:"Schibsted Grotesk",system-ui,sans-serif;
   font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
 a{color:var(--navy-2);text-underline-offset:3px}
 a:hover{color:var(--navy)}
@@ -118,6 +120,7 @@ h2.title{font-size:34px;line-height:1.1;letter-spacing:-.025em;font-weight:700;c
 .rx ul{margin:2px 0 0 18px;font-size:15.5px;line-height:1.45;color:var(--carbon)}
 .rx ul li{padding:2px 0}
 .cases-note{margin-top:16px;font-size:14px;color:var(--stone)}
+.swipe-hint{display:none}
 
 /* projects */
 .projects{margin-top:44px;border-top:1px solid var(--mist)}
@@ -172,9 +175,39 @@ footer .sub{color:var(--sky);margin-top:14px;font-size:18px;max-width:46ch}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}
-  .top nav{display:none}
-  .lede{font-size:18px}
-  .pair{grid-template-columns:1fr}
+  section{padding:48px 0}
+  footer{padding:56px 0 36px}
+  .fine{margin-top:40px}
+
+  /* menu: its own row, never hidden */
+  .top{flex-wrap:wrap;row-gap:10px;padding:16px 0 4px}
+  .top nav{width:100%;gap:0;margin:0 -10px}
+  .top nav a{padding:10px;font-size:15px}
+
+  /* hero: figures side by side so the story starts sooner */
+  .intro-block{gap:28px;padding:20px 0 44px}
+  .lede{font-size:17.5px}
+  .actions .btn{flex:1 1 auto;text-align:center}
+  .pair{gap:10px}
+  .fig{padding:12px 10px;border-radius:12px;gap:6px}
+  .fig svg{max-width:120px}
+  .fig figcaption{font-size:13px;line-height:1.4}
+  .legend{gap:8px 14px;font-size:12.5px}
+
+  /* how I work: swipe through the three examples */
+  .cases{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -16px 0;padding:0 16px 6px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch}
+  .rx{flex:0 0 86%;scroll-snap-align:start;padding:20px}
+  .swipe-hint{display:block;margin-top:24px;font-size:14px;color:var(--stone)}
+
+  /* bigger tap targets */
+  .feature .demo-link,.proj .demo-link{padding:10px 0}
+  .links a{flex:1 1 auto;text-align:center;padding:12px 16px}
+
+  /* chart labels stay readable when the chart shrinks */
+  .clip{padding:18px 14px 14px}
+  .clip .grid text,.clip .lbl{font-size:19px}
+  .clip .ev text,.clip .ev line{display:none}
+  .feature{padding:24px 0}
 }
 </style>
 </head>
@@ -251,6 +284,7 @@ footer .sub{color:var(--sky);margin-top:14px;font-size:18px;max-width:46ch}
       <h2 class="title">How I work</h2>
       <p class="intro">Before I name a cause, I rule out the usual suspects around the symptom. Here's what that looks like in three settings.</p>
     </div>
+    <p class="swipe-hint" aria-hidden="true">Swipe for all three examples.</p>
     <div class="cases">
       <article class="rx">
         <span class="rx-tag">Outpatient clinic</span>
@@ -355,7 +389,7 @@ footer .sub{color:var(--sky);margin-top:14px;font-size:18px;max-width:46ch}
       var t = mk('text', { x: L - 10, y: y(v) + 4, 'text-anchor': 'end' }, grid); t.textContent = v;
     });
     [1, 8, 12].forEach(function(w){
-      var t = mk('text', { x: x(w), y: B + 24, 'text-anchor': 'middle' }, grid); t.textContent = 'Wk ' + w;
+      var t = mk('text', { x: x(w), y: B + 24, 'text-anchor': w === 1 ? 'start' : (w === 12 ? 'end' : 'middle') }, grid); t.textContent = 'Wk ' + w;
     });
     var d = scores.map(function(v, i){ return (i ? 'L' : 'M') + x(i + 1).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ');
     var line = mk('path', { d: d, 'class': 'trend' });
