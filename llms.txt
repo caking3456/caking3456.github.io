@@ -1,20 +1,22 @@
 # Chris King
 
-> Austin, TX. Physical therapist turned growth analyst. Examines a business the way a clinician examines a whole patient: listens first, checks every system that touches the problem, traces the symptom to its source, and prescribes a fix with a measurable goal. Builds data systems, scenario models and AI-enabled automation.
+> Austin, TX. Physical therapist turned growth analyst. Treated patients as a Doctor of Physical Therapy, then ran clinical operations and founded an analytics team on the health plan side, and now finds why an office or business line underperforms. Builds reporting, financial models and AI-enabled automation.
 
 ## Pages
-- [Home](https://chris-king.pages.dev/): how I work, case studies, path, projects, notes
+- [Home](https://chris-king.pages.dev/): career story, how I work, projects
+
+## Career
+- 2017 to 2020: Doctor of Physical Therapy; pediatric home health, then team lead of 8 therapists
+- 2020 to 2025: clinical reviewer, then manager of a nationwide team of 19 nurses; founded a clinical operations analytics team
+- 2026 to now: growth analytics, reporting and financial modeling
 
 ## How I work
 - Five steps: listen, examine, diagnose, prescribe, re-assess
-- The exam pairs a patient's systems with a business's: body and numbers, mind and people, environment and operations, goals, history
+- Worked examples: a clinic with falling visits, a review team missing turnaround, an office or business line losing money
 
 ## Projects
 - Stratify Performance Lab: a coaching app for busy executives, built around a 60-second movement screen (live demo)
-- This site: built for people and for AI agents
-- Ask about my projects: a small read-only agent (in progress)
 - PT clinic scorecard: a one-page monthly KPI scorecard for an outpatient physical therapy clinic, on sample data (live): https://chris-king.pages.dev/pt-clinic-scorecard.html
-- More sample-data dashboards and scenario models (coming soon)
 
 ## Contact
 - Email: caking3456@gmail.com
