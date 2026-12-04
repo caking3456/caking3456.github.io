@@ -389,7 +389,7 @@ footer .sub{color:var(--sky);margin-top:14px;font-size:18px;max-width:46ch}
       var t = mk('text', { x: L - 10, y: y(v) + 4, 'text-anchor': 'end' }, grid); t.textContent = v;
     });
     [1, 8, 12].forEach(function(w){
-      var t = mk('text', { x: x(w), y: B + 24, 'text-anchor': 'middle' }, grid); t.textContent = 'Wk ' + w;
+      var t = mk('text', { x: x(w), y: B + 24, 'text-anchor': w === 1 ? 'start' : (w === 12 ? 'end' : 'middle') }, grid); t.textContent = 'Wk ' + w;
     });
     var d = scores.map(function(v, i){ return (i ? 'L' : 'M') + x(i + 1).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ');
     var line = mk('path', { d: d, 'class': 'trend' });
