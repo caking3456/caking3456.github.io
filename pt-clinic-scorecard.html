@@ -2,328 +2,287 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PT Clinic Scorecard Sample</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13294b">
+<title>Multi-site PT scorecard sample | Chris King</title>
+<meta name="description" content="A sample monthly scorecard for a 12-site outpatient physical therapy group: portfolio KPIs, a site league table, the levers worth the most, and a site drill-down. Fictional data.">
+<link rel="canonical" href="https://chris-king.pages.dev/pt-clinic-scorecard.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: one printable page. Header, four lead tiles, a 6-col grid of compact sections, actions last. */
+/* Same palette and type as the home page. Grays carry the data; one accent (--flag) marks a miss against target. */
 :root{
-  --bg:#f2f4f6; --surface:#ffffff; --ink:#0f1720; --ink-2:#4b5561; --muted:#7d8692;
-  --hair:#e3e7eb; --base:#c5ccd3;
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s1-soft:#cde2fb;
-  --good:#0ca30c; --good-ink:#006300; --warn:#fab219; --warn-ink:#8a5a00; --bad:#d03b3b; --bad-ink:#b42d2d;
-  --chip-good:#e7f5e7; --chip-warn:#fdf2d6; --chip-bad:#fbe6e6;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --navy:#13294b; --navy-2:#1f3d6b; --sky:#9cc0e6; --sand:#ece4d5; --sand-deep:#d9cdb7;
+  --black:#000000; --carbon:#24272c; --stone:#646b75; --mist:#e3e3df; --white:#ffffff;
+  --bar:#c4c7cc; --flag:#a63d1e;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e1013; --surface:#171a1e; --ink:#eef1f4; --ink-2:#b8c0c9; --muted:#8a929c;
-  --hair:#2a2f36; --base:#3a4048;
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s1-soft:#1c3556;
-  --good:#0ca30c; --good-ink:#3fc23f; --warn:#fab219; --warn-ink:#fab219; --bad:#e66767; --bad-ink:#f08585;
-  --chip-good:#12301a; --chip-warn:#3a2e0e; --chip-bad:#3d1a1a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1013; --surface:#171a1e; --ink:#eef1f4; --ink-2:#b8c0c9; --muted:#8a929c;
-  --hair:#2a2f36; --base:#3a4048;
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s1-soft:#1c3556;
-  --good:#0ca30c; --good-ink:#3fc23f; --warn:#fab219; --warn-ink:#fab219; --bad:#e66767; --bad-ink:#f08585;
-  --chip-good:#12301a; --chip-warn:#3a2e0e; --chip-bad:#3d1a1a; color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--carbon);font-family:"Schibsted Grotesk",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:var(--navy-2);text-underline-offset:3px}
+a:hover{color:var(--navy)}
+:focus-visible{outline:2px solid var(--navy-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+td,.kv,.bv,.usd{font-variant-numeric:tabular-nums}
 
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:13px;line-height:1.45;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
-.page{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
+/* title band */
+.band{background:var(--navy);color:var(--white)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.mark{font-weight:700;font-size:18px;color:var(--white);text-decoration:none;letter-spacing:-.01em}
+.top nav a{color:#c3cddc;text-decoration:none;font-size:15px}
+.top nav a:hover{color:var(--white)}
+.title{padding:28px 0 48px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.eyebrow{display:block;font-size:14px;font-weight:500;color:var(--sand);margin-bottom:12px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.lede{margin-top:14px;font-size:17px;color:#c9d3e1;max-width:56ch}
+.sample{font-size:13.5px;color:var(--sky);border:1px solid rgba(156,192,230,.45);border-radius:6px;padding:8px 12px;white-space:nowrap}
 
-/* header */
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
-.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.head h1{font-size:24px;letter-spacing:-.01em;margin-top:2px}
-.meta{color:var(--ink-2);margin-top:4px}
-.head-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.month{font-size:16px;font-weight:600}
-.sample{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--warn-ink);background:var(--chip-warn);border:1px dashed var(--warn);padding:3px 8px;border-radius:999px}
-
-/* lead tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.tile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.tile .label{color:var(--ink-2);font-weight:500}
-.tile .value{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.tile .rows{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2)}
-.tile .rows b{font-weight:600}
-.up-good{color:var(--good-ink)} .down-bad{color:var(--bad-ink)}
-.spark{width:100%;height:30px;display:block}
-
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
-.chip.g{background:var(--chip-good);color:var(--good-ink)}
-.chip.w{background:var(--chip-warn);color:var(--warn-ink)}
-.chip.b{background:var(--chip-bad);color:var(--bad-ink)}
-.chip svg{width:10px;height:10px}
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--mist)}
+.kpi{padding:28px 20px 26px;border-left:1px solid var(--mist);display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi:first-child{border-left:0;padding-left:0}
+.kl{font-size:13.5px;color:var(--stone)}
+.kv{font-size:34px;font-weight:600;letter-spacing:-.025em;color:var(--black);line-height:1.15;margin:4px 0 6px}
+.kt{font-size:13.5px;color:var(--stone)}
+.kpi.off .kt{color:var(--flag);font-weight:600}
+.ks{font-size:13px;color:var(--stone)}
 
 /* sections */
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.sec{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
-.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.sec-h h2{font-size:13px}
-.sec-h .num{font-size:12px;color:var(--ink-2)}
-.kv{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;align-items:center;font-size:12px}
-.kv .k{color:var(--ink-2)}
-.kv .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.note{font-size:11px;color:var(--muted)}
+section{padding:56px 0;border-bottom:1px solid var(--mist)}
+.sh{max-width:72ch;margin-bottom:28px}
+.sn{font-size:13.5px;font-weight:600;color:var(--stone);display:block;margin-bottom:8px}
+h2{font-size:clamp(21px,2.4vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--black)}
+h3{font-size:16px;font-weight:600;color:var(--black);margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start}
+.note{font-size:13px;color:var(--stone);margin-top:16px}
 
-/* bar list */
-.bars{display:flex;flex-direction:column;gap:6px}
-.bar-row{display:grid;grid-template-columns:118px 1fr 28px;gap:8px;align-items:center;font-size:12px}
-.bar-row .n{color:var(--ink-2)}
-.bar-row .c{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.track{height:12px;position:relative}
-.fill{height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
-.hit{cursor:default}
+/* horizontal bars: the one chart type on the page */
+.chartbox{position:relative;padding-top:22px}
+.bars{list-style:none;display:flex;flex-direction:column;gap:9px}
+.bars li{display:grid;grid-template-columns:132px minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14px}
+.bn{color:var(--carbon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt{height:14px}
+.bf{display:block;height:100%;background:var(--bar)}
+.bf.off{background:var(--flag)}
+.bf.dk{background:var(--stone)}
+.bv{text-align:right;color:var(--carbon)}
+.bv.off{color:var(--flag);font-weight:600}
+.bars.wide li{grid-template-columns:190px minmax(0,1fr) 54px}
+.bars.wide .bn{white-space:normal;line-height:1.3}
+.guide{position:absolute;top:0;bottom:-4px;left:144px;right:66px;pointer-events:none}
+.tline{position:absolute;top:18px;bottom:0;border-left:1.5px dashed var(--navy)}
+.tline span{position:absolute;top:-20px;left:-40px;width:80px;text-align:center;font-size:12px;color:var(--navy);font-weight:600}
 
-/* segmented bar */
-.seg{display:flex;gap:2px;height:28px}
-.seg>div{border-radius:4px;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;padding-left:6px;min-width:0;overflow:hidden}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--ink-2)}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.reads{list-style:none;display:flex;flex-direction:column}
+.reads li{padding:14px 0;border-top:1px solid var(--mist)}
+.reads li:first-child{border-top:0;padding-top:0}
+.reads b{color:var(--black);font-weight:600}
 
-/* productivity table */
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{font-weight:500;color:var(--muted);text-align:right;padding:0 0 4px;font-size:11px}
-th:first-child,td:first-child{text-align:left}
-td{padding:5px 0;border-top:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums}
-.meter{height:6px;border-radius:3px;background:var(--s1-soft);position:relative;margin-top:3px}
-.meter span{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--s1)}
-.meter em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink-2);border-radius:1px}
-
-/* mini stats */
-.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mini{display:flex;flex-direction:column;gap:3px;min-width:0}
-.mini .k{color:var(--ink-2);font-size:12px}
-.mini .v{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.mini .t{font-size:11px;color:var(--muted)}
-
-/* line chart */
-.chart{width:100%;height:auto;display:block;overflow:visible}
-.chart text{fill:var(--muted);font-size:10px;font-family:var(--font)}
-.chart .lbl{font-size:11px;font-weight:600;fill:var(--ink-2)}
-.margins{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:center;gap:0}
-.margins .h{text-align:left;color:var(--muted)}
-.margins .last{font-weight:700;color:var(--ink)}
+/* tables */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{font-weight:500;font-size:12.5px;color:var(--stone);text-align:right;vertical-align:bottom;padding:0 10px 10px;line-height:1.3;border-bottom:1px solid var(--carbon)}
+thead th:first-child{text-align:left;padding-left:0}
+tbody th,tfoot th{text-align:left;font-weight:500;color:var(--black);padding:9px 10px 9px 0;white-space:nowrap}
+td{text-align:right;padding:9px 10px;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--mist)}
+.rk{display:inline-block;width:24px;color:var(--stone);font-weight:400}
+tfoot tr.tot{border-top:1px solid var(--carbon)}
+tfoot tr.tot th,tfoot tr.tot td{font-weight:600;color:var(--black)}
+tfoot tr.tgt th,tfoot tr.tgt td{color:var(--stone);font-weight:400;font-size:13px;padding-top:2px}
+table td.off{color:var(--flag);font-weight:600}
+td.off::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
+.key{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--stone);margin-bottom:14px}
+.key i{width:6px;height:6px;border-radius:50%;background:var(--flag)}
+.league thead th{min-width:76px}
+.league th:first-child{position:sticky;left:0;background:var(--white);z-index:1;min-width:0}
 
 /* actions */
-.act ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px}
-.act li{padding-left:2px}
-.act li b{display:block;font-weight:600}
-.act li span{color:var(--ink-2);font-size:12px}
-.act .gain{color:var(--good-ink);font-weight:600}
+.act{background:var(--sand);border-radius:14px;padding:28px}
+.act h3{font-size:18px;letter-spacing:-.01em;margin-bottom:16px}
+.act ol{list-style:none;counter-reset:a;display:flex;flex-direction:column}
+.act li{counter-increment:a;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 10px;padding:16px 0;border-top:1px solid var(--sand-deep)}
+.act li:first-child{border-top:0;padding-top:0}
+.act li::before{content:counter(a);font-weight:700;color:var(--navy)}
+.act b{display:block;color:var(--black);font-weight:600}
+.act p{font-size:14px;color:var(--carbon);margin-top:2px}
+.act .usd{font-weight:600;color:var(--black);white-space:nowrap}
+.act .sum{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-top:1px solid var(--carbon);padding-top:14px;font-weight:600;color:var(--black)}
+.act .sum span:first-child{font-weight:500}
 
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;padding-top:4px}
+.drill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.fix{margin-top:32px;max-width:72ch;padding-left:16px;border-left:2px solid var(--navy)}
+.fix b{color:var(--black);font-weight:600}
 
-/* tooltip */
-.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:11px;padding:6px 8px;border-radius:6px;line-height:1.4;z-index:20;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.tip b{font-weight:600}
+/* notes and footer */
+.defs{padding:40px 0 28px;font-size:13px;color:var(--stone);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}
+.defs b{color:var(--carbon);font-weight:600}
+footer{padding:24px 0 48px;font-size:13.5px;color:var(--stone);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--mist)}
 
-@media (max-width:860px){
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid{grid-template-columns:1fr}
-  .span2,.span3,.span4{grid-column:auto}
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{border-left:0;padding:20px 16px 20px 0;border-top:1px solid var(--mist)}
+  .kpi:first-child{grid-column:1 / -1;border-top:0}
+  .kpi:nth-child(odd):not(:first-child){padding-left:16px;padding-right:0;border-left:1px solid var(--mist)}
+  .two,.drill{grid-template-columns:1fr;gap:40px}
+  .defs{grid-template-columns:1fr}
 }
-@media (max-width:420px){
-  .tile .value{font-size:24px}
-  .bar-row{grid-template-columns:96px 1fr 26px}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .top{padding:16px 0}
+  .title{padding:16px 0 36px;gap:18px}
+  .lede{font-size:16px}
+  .kv{font-size:28px}
+  section{padding:40px 0}
+  .bars li{grid-template-columns:112px minmax(0,1fr) 46px;gap:8px;font-size:13.5px}
+  .bars.wide li{grid-template-columns:132px minmax(0,1fr) 46px}
+  .guide{left:120px;right:54px}
+  .act{padding:20px;border-radius:12px}
+  .act li{grid-template-columns:20px minmax(0,1fr)}
+  .act .usd{grid-column:2}
+  table{font-size:13.5px}
 }
 @media print{
-  body{background:#fff;padding:0;font-size:11px}
-  .tile,.sec{break-inside:avoid}
-  @page{size:letter;margin:0.4in}
+  .band{background:#fff;color:var(--black)} .top,.sample{display:none}
+  .lede{color:var(--stone)} .eyebrow{color:var(--stone)}
+  section{break-inside:avoid;padding:28px 0} @page{size:letter;margin:.5in}
 }
-:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 </style>
 </head>
 <body>
 
-<div class="page">
-  <header class="head">
-    <div>
-      <div class="eyebrow">Monthly clinic scorecard</div>
-      <h1>Cedar Hollow Physical Therapy</h1>
-      <div class="meta">Fictional outpatient clinic · 2 PTs + 1 PTA · 22 clinic days · built from scheduling and billing exports</div>
+<div class="band">
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="./">Chris King</a>
+      <nav aria-label="Site"><a href="./#projects">Back to projects</a></nav>
+    </header>
+    <div class="title">
+      <div>
+        <span class="eyebrow">Monthly portfolio scorecard &middot; October 2026</span>
+        <h1>Northline Rehab Partners</h1>
+        <p class="lede">12 outpatient physical therapy sites in Central Texas, 8,722 patient visits and $930K in net revenue this month. Built from each site&rsquo;s scheduling, billing and payroll exports.</p>
+      </div>
+      <span class="sample">Fictional group, sample data</span>
     </div>
-    <div class="head-r">
-      <div class="month">October 2026</div>
-      <div class="sample">Sample data, not a real clinic</div>
-    </div>
-  </header>
-
-  <section class="tiles" id="tiles" aria-label="Lead KPIs"></section>
-
-  <main class="grid">
-    <section class="sec span2" aria-labelledby="h-flow">
-      <div class="sec-h"><h2 id="h-flow">Patient flow</h2><span class="num"><b>82</b> new patients · <span class="up-good">+6 vs Sep</span></span></div>
-      <div class="bars" id="refBars"></div>
-      <div class="kv">
-        <span class="k">Visits scheduled / kept</span><span class="v">888 / 781</span><span></span>
-        <span class="k">Cancels + no-shows</span><span class="v">107</span><span></span>
-      </div>
-    </section>
-
-    <section class="sec span2" aria-labelledby="h-churn">
-      <div class="sec-h"><h2 id="h-churn">Churn</h2><span class="num">74 episodes closed</span></div>
-      <div class="seg" id="seg" role="img" aria-label="Episode outcomes: 45 completed plan of care (61%), 16 left before visit 4 (22%), 13 left at visits 4 to 8 (18%)"></div>
-      <div class="legend" id="segLegend"></div>
-      <div class="kv">
-        <span class="k">Plan-of-care completion</span><span class="v">61%</span><span class="chip b" data-s="b">Target 70%</span>
-        <span class="k">Early drop-off (before visit 4)</span><span class="v">22%</span><span class="chip b" data-s="b">Target ≤15%</span>
-        <span class="k">Visits per episode</span><span class="v">10.2</span><span class="chip b" data-s="b">Target 12.0</span>
-      </div>
-    </section>
-
-    <section class="sec span2" aria-labelledby="h-prod">
-      <div class="sec-h"><h2 id="h-prod">Clinician productivity</h2><span class="num">Fill target 90%</span></div>
-      <table>
-        <thead><tr><th>Clinician</th><th>Visits / day</th><th>Target</th><th style="width:38%">Schedule fill</th></tr></thead>
-        <tbody id="prodBody"></tbody>
-      </table>
-      <div class="kv">
-        <span class="k">Clinic schedule fill (kept ÷ open slots)</span><span class="v">86.6%</span><span class="chip w" data-s="w">Watch</span>
-      </div>
-      <div class="note">Marker on each bar = 90% target.</div>
-    </section>
-
-    <section class="sec span3" aria-labelledby="h-rc">
-      <div class="sec-h"><h2 id="h-rc">Revenue cycle</h2><span class="num">Net revenue $81.2K</span></div>
-      <div class="minis" id="rcMinis"></div>
-    </section>
-
-    <section class="sec span3" aria-labelledby="h-cost">
-      <div class="sec-h"><h2 id="h-cost">Cost</h2><span class="num">Total expenses $68.4K</span></div>
-      <div class="minis" id="costMinis"></div>
-      <div class="seg" id="costSeg" style="height:22px" role="img" aria-label="Expenses: labor $46.7K (68%), rent $7.8K (11%), other $13.9K (20%)"></div>
-      <div class="legend" id="costLegend"></div>
-    </section>
-
-    <section class="sec span4" aria-labelledby="h-bl">
-      <div class="sec-h"><h2 id="h-bl">Bottom line, last 6 months</h2><span class="num">October margin <b>15.8%</b> · <span class="up-good">+3.3 pts vs Sep</span></span></div>
-      <div id="lineWrap"></div>
-    </section>
-
-    <section class="sec span2 act" aria-labelledby="h-act">
-      <div class="sec-h"><h2 id="h-act">What to act on this month</h2></div>
-      <ol>
-        <li><b>Stop early drop-off</b><span>16 patients left before visit 4. Book the full plan at the eval and call within 24 hours of any missed visit. One more visit per episode is about <span class="gain">+$7.7K a month</span>.</span></li>
-        <li><b>Cut denials to 5%</b><span>Denials hit 7.8%, mostly missing authorizations. Verify auth at intake and track it in the schedule. Worth about <span class="gain">+$2.3K a month</span>.</span></li>
-        <li><b>Lift arrival rate to 90%</b><span>107 visits were lost to cancels and no-shows. Add text reminders and a waitlist for open slots. That is about 18 more visits, or <span class="gain">+$1.9K a month</span>.</span></li>
-      </ol>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span>All figures are fictional sample data for demonstration. Gains are estimates at October's $104 net revenue per visit.</span>
-    <span>Sources: scheduling export, billing and A/R export, payroll and GL summary</span>
-  </footer>
+  </div>
 </div>
 
-<div class="tip" id="tip" hidden></div>
+<main class="wrap">
 
-<script>
-(function(){
-const months=["May","Jun","Jul","Aug","Sep","Oct"];
-const ICON={g:'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- w:'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="8" r="1" fill="currentColor"/></svg>',
- b:'<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};
-const LBL={g:"On target",w:"Watch",b:"Off target"};
-const chip=(s,text)=>`<span class="chip ${s}">${ICON[s]}${text||LBL[s]}</span>`;
-document.querySelectorAll('.chip[data-s]').forEach(c=>{c.innerHTML=ICON[c.dataset.s]+c.innerHTML;});
+  <div class="kpis" role="group" aria-label="Portfolio KPIs"><div class="kpi"><span class="kl">Net revenue</span><span class="kv">$930K</span><span class="kt">Oct 2026, 12 sites</span><span class="ks">8,722 visits</span></div><div class="kpi off"><span class="kl">Site margin</span><span class="kv">16.8%</span><span class="kt">Target 18%</span><span class="ks">8 of 12 sites below target</span></div><div class="kpi off"><span class="kl">Visits per episode</span><span class="kv">11.1</span><span class="kt">Target 12.0</span><span class="ks">10 of 12 sites below target</span></div><div class="kpi off"><span class="kl">Plan-of-care completion</span><span class="kv">67%</span><span class="kt">Target 70%</span><span class="ks">9 of 12 sites below target</span></div><div class="kpi off"><span class="kl">Denial rate</span><span class="kv">5.5%</span><span class="kt">Target &le;5%</span><span class="ks">8 of 12 sites above target</span></div></div>
 
-const tip=document.getElementById('tip');
-function showTip(e,html){tip.innerHTML=html;tip.hidden=false;moveTip(e);}
-function moveTip(e){const x=e.clientX+12,y=e.clientY+12;const w=tip.offsetWidth;tip.style.left=Math.min(x,window.innerWidth-w-8)+'px';tip.style.top=y+'px';}
-function hideTip(){tip.hidden=true;}
-function bindTip(el,html){el.addEventListener('mouseenter',e=>showTip(e,html));el.addEventListener('mousemove',moveTip);el.addEventListener('mouseleave',hideTip);
-  el.tabIndex=0;el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();showTip({clientX:r.left,clientY:r.bottom},html)});el.addEventListener('blur',hideTip);}
+  <section aria-labelledby="s1">
+    <div class="sh">
+      <span class="sn">1. Site margin</span>
+      <h2 id="s1">Portfolio margin is 16.8%, 1.2 points under target. Three sites account for 54% of the gap.</h2>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Site margin, October 2026</h3>
+        <div class="chartbox">
+          <ul class="bars" aria-label="Site margin by site, highest first; target 18%"><li><span class="bn">Round Rock</span><span class="bt"><span class="bf" style="width:91.5%"></span></span><span class="bv">23.8%</span></li><li><span class="bn">Westlake</span><span class="bt"><span class="bf" style="width:88.1%"></span></span><span class="bv">22.9%</span></li><li><span class="bn">Cedar Park</span><span class="bt"><span class="bf" style="width:78.5%"></span></span><span class="bv">20.4%</span></li><li><span class="bn">Georgetown</span><span class="bt"><span class="bf" style="width:71.5%"></span></span><span class="bv">18.6%</span></li><li><span class="bn">Pflugerville</span><span class="bt"><span class="bf off" style="width:65.8%"></span></span><span class="bv off">17.1%</span></li><li><span class="bn">South Austin</span><span class="bt"><span class="bf off" style="width:60.8%"></span></span><span class="bv off">15.8%</span></li><li><span class="bn">Leander</span><span class="bt"><span class="bf off" style="width:58.5%"></span></span><span class="bv off">15.2%</span></li><li><span class="bn">Kyle</span><span class="bt"><span class="bf off" style="width:53.5%"></span></span><span class="bv off">13.9%</span></li><li><span class="bn">San Marcos</span><span class="bt"><span class="bf off" style="width:47.7%"></span></span><span class="bv off">12.4%</span></li><li><span class="bn">Dripping Springs</span><span class="bt"><span class="bf off" style="width:41.5%"></span></span><span class="bv off">10.8%</span></li><li><span class="bn">Bastrop</span><span class="bt"><span class="bf off" style="width:33.1%"></span></span><span class="bv off">8.6%</span></li><li><span class="bn">Hutto</span><span class="bt"><span class="bf off" style="width:18.8%"></span></span><span class="bv off">4.9%</span></li></ul>
+          <div class="guide" aria-hidden="true"><div class="tline" style="left:69.23%"><span>Target 18%</span></div></div>
+        </div>
+        <p class="note">Accent bars are below the 18% target. Scale runs from 0% to 26%.</p>
+      </div>
+      <ul class="reads">
+        <li><b>8 of 12 sites miss the margin target.</b> Bringing each to 18% is worth $26K a month in profit, about $311K a year.</li>
+        <li><b>Hutto, Bastrop and Dripping Springs carry 54% of that gap.</b> All three fill less than 85% of their open slots.</li>
+        <li><b>The four strongest sites share one pattern.</b> They keep patients for 11.6 visits or more and fill at least 90% of open slots. The playbook already exists inside the group.</li>
+        <li><b>Margin slipped 0.2 points from September.</b> South Austin, Kyle and San Marcos each lost about a point.</li>
+      </ul>
+    </div>
+  </section>
 
-/* lead tiles */
-const tiles=[
- {label:"Arrival rate",value:"88.0%",d:"+1.5 pts",dg:true,target:"Target 90%",s:"w",trend:[87.1,86.0,84.8,86.9,86.5,88.0],fmt:v=>v.toFixed(1)+"%",sub:"781 kept of 888 scheduled"},
- {label:"Visits per episode",value:"10.2",d:"+0.4",dg:true,target:"Target 12.0",s:"b",trend:[9.9,9.6,9.4,9.7,9.8,10.2],fmt:v=>v.toFixed(1),sub:"74 episodes closed"},
- {label:"Net revenue per visit",value:"$104",d:"+$3",dg:true,target:"Target $108",s:"w",trend:[101,101,102,101,101,104],fmt:v=>"$"+v,sub:"$81.2K net ÷ 781 visits"},
- {label:"Labor % of revenue",value:"57.5%",d:"−1.9 pts",dg:true,target:"Target ≤58%",s:"g",trend:[58.8,60.1,61.5,58.9,59.4,57.5],fmt:v=>v.toFixed(1)+"%",sub:"$46.7K labor"}
-];
-function spark(vals,fmt,name){
-  const W=200,H=30,p=3,min=Math.min(...vals),max=Math.max(...vals),r=(max-min)||1;
-  const pts=vals.map((v,i)=>[p+i*(W-2*p)/(vals.length-1),H-p-(v-min)/r*(H-2*p)]);
-  const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
-  const area=d+` L${pts[pts.length-1][0]} ${H} L${pts[0][0]} ${H} Z`;
-  const last=pts[pts.length-1];
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${name}, May to Oct: ${vals.map(fmt).join(', ')}">
-   <path d="${area}" fill="var(--s1)" opacity=".10"/>
-   <path d="${d}" fill="none" stroke="var(--muted)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
-   <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
-}
-document.getElementById('tiles').innerHTML=tiles.map(t=>`
- <div class="tile">
-  <div class="tile-top"><span class="label">${t.label}</span>${chip(t.s)}</div>
-  <div class="value">${t.value}</div>
-  <div class="rows"><span><b class="${t.dg?'up-good':'down-bad'}">${t.d}</b> vs Sep · ${t.target}</span><span>${t.sub}</span></div>
-  ${spark(t.trend,t.fmt,t.label)}
- </div>`).join('');
+  <section aria-labelledby="s2">
+    <div class="sh">
+      <span class="sn">2. Site league table</span>
+      <h2 id="s2">Sites below target share the same three gaps: short episodes, open slots and denials.</h2>
+    </div>
+    <p class="key"><i></i>Misses target. Sites ranked by margin.</p>
+    <div class="scroll">
+      <table class="league">
+        <thead><tr>
+          <th scope="col">Site</th><th scope="col">Net revenue</th><th scope="col">New patients</th>
+          <th scope="col">Visits per episode</th><th scope="col">Plan-of-care completion</th><th scope="col">Early drop-off</th>
+          <th scope="col">Schedule fill</th><th scope="col">Visits per clinician day</th><th scope="col">Denial rate</th>
+          <th scope="col">Net revenue per visit</th><th scope="col">Site margin</th>
+        </tr></thead>
+        <tbody><tr><th scope="row"><span class="rk">1</span>Round Rock</th><td>$118K</td><td>89</td><td>12.4</td><td>74%</td><td>12%</td><td>93%</td><td>12.1</td><td>4.1%</td><td>$111</td><td>23.8%</td></tr><tr><th scope="row"><span class="rk">2</span>Westlake</th><td>$94K</td><td>70</td><td>12.1</td><td>72%</td><td>13%</td><td>92%</td><td>12.3</td><td>3.8%</td><td>$116</td><td>22.9%</td></tr><tr><th scope="row"><span class="rk">3</span>Cedar Park</th><td>$99K</td><td>80</td><td class="off">11.8</td><td>71%</td><td>14%</td><td>91%</td><td>11.8</td><td>4.6%</td><td>$109</td><td>20.4%</td></tr><tr><th scope="row"><span class="rk">4</span>Georgetown</th><td>$81K</td><td>68</td><td class="off">11.6</td><td class="off">69%</td><td>15%</td><td>90%</td><td>11.5</td><td class="off">5.2%</td><td class="off">$107</td><td>18.6%</td></tr><tr><th scope="row"><span class="rk">5</span>Pflugerville</th><td>$79K</td><td>70</td><td class="off">11.2</td><td class="off">67%</td><td class="off">16%</td><td class="off">89%</td><td class="off">11.3</td><td class="off">5.6%</td><td class="off">$106</td><td class="off">17.1%</td></tr><tr><th scope="row"><span class="rk">6</span>South Austin</th><td>$101K</td><td>93</td><td class="off">10.9</td><td class="off">66%</td><td class="off">17%</td><td class="off">88%</td><td class="off">11.0</td><td class="off">5.9%</td><td class="off">$104</td><td class="off">15.8%</td></tr><tr><th scope="row"><span class="rk">7</span>Leander</th><td>$67K</td><td>56</td><td class="off">11.4</td><td class="off">68%</td><td class="off">16%</td><td class="off">87%</td><td class="off">11.2</td><td>4.9%</td><td>$108</td><td class="off">15.2%</td></tr><tr><th scope="row"><span class="rk">8</span>Kyle</th><td>$72K</td><td>69</td><td class="off">10.6</td><td class="off">64%</td><td class="off">19%</td><td class="off">87%</td><td class="off">10.6</td><td class="off">6.4%</td><td class="off">$103</td><td class="off">13.9%</td></tr><tr><th scope="row"><span class="rk">9</span>San Marcos</th><td>$73K</td><td>73</td><td class="off">10.3</td><td class="off">62%</td><td class="off">20%</td><td class="off">86%</td><td class="off">10.9</td><td class="off">7.1%</td><td class="off">$101</td><td class="off">12.4%</td></tr><tr><th scope="row"><span class="rk">10</span>Dripping Springs</th><td>$50K</td><td>44</td><td class="off">11.0</td><td class="off">66%</td><td class="off">17%</td><td class="off">82%</td><td class="off">10.4</td><td class="off">5.4%</td><td>$110</td><td class="off">10.8%</td></tr><tr><th scope="row"><span class="rk">11</span>Bastrop</th><td>$55K</td><td>59</td><td class="off">9.8</td><td class="off">59%</td><td class="off">23%</td><td class="off">84%</td><td class="off">10.1</td><td class="off">7.8%</td><td class="off">$99</td><td class="off">8.6%</td></tr><tr><th scope="row"><span class="rk">12</span>Hutto</th><td>$41K</td><td>45</td><td class="off">9.6</td><td class="off">58%</td><td class="off">24%</td><td class="off">79%</td><td class="off">9.4</td><td class="off">8.4%</td><td class="off">$98</td><td class="off">4.9%</td></tr></tbody>
+        <tfoot><tr class="tot"><th scope="row">Portfolio</th><td>$930K</td><td>816</td><td class="off">11.1</td><td class="off">67%</td><td class="off">17%</td><td class="off">88%</td><td class="off">11.2</td><td class="off">5.5%</td><td class="off">$107</td><td class="off">16.8%</td></tr><tr class="tgt"><th scope="row">Target</th><td></td><td></td><td>12.0</td><td>70%</td><td>&le;15%</td><td>90%</td><td>11.5</td><td>&le;5%</td><td>$108</td><td>18%</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
 
-/* referral sources */
-const refs=[["Physicians",34],["Orthopedic surgeons",14],["Direct access / web",13],["Past patients",12],["Other",9]];
-const rmax=34;
-const rb=document.getElementById('refBars');
-refs.forEach(([n,c])=>{const row=document.createElement('div');row.className='bar-row';
- row.innerHTML=`<span class="n">${n}</span><div class="track"><div class="fill" style="width:${c/rmax*100}%"></div></div><span class="c">${c}</span>`;
- bindTip(row,`<b>${n}</b><br>${c} new patients · ${Math.round(c/82*100)}% of 82`);rb.appendChild(row);});
+  <section aria-labelledby="s3">
+    <div class="two">
+      <div>
+        <div class="sh">
+          <span class="sn">3. Where the money is</span>
+          <h2 id="s3">Keeping patients through their plan of care is the largest lever, worth $51K a month.</h2>
+        </div>
+        <h3>Monthly net revenue if every site met target</h3>
+        <ul class="bars wide" aria-label="Monthly net revenue gap to target by driver"><li><span class="bn">Visits per episode to 12.0</span><span class="bt"><span class="bf dk" style="width:100.0%"></span></span><span class="bv">$51K</span></li><li><span class="bn">Schedule fill to 90%</span><span class="bt"><span class="bf dk" style="width:50.4%"></span></span><span class="bv">$26K</span></li><li><span class="bn">Revenue per visit to $108</span><span class="bt"><span class="bf dk" style="width:46.4%"></span></span><span class="bv">$24K</span></li><li><span class="bn">Denials to 5%</span><span class="bt"><span class="bf dk" style="width:14.0%"></span></span><span class="bv">$7.2K</span></li></ul>
+        <p class="note">Each bar sums the gap at sites below target, at that site&rsquo;s own revenue per visit. Visits per episode is capped at one added visit per episode. The levers overlap, so the bars do not add up to one total.</p>
+      </div>
+      <div class="act">
+        <span class="sn">4. What to act on this month</span>
+        <h3>Three moves, about $61K a month in net revenue</h3>
+        <ol>
+          <li><div><b>Book the full plan of care at the evaluation</b><p>At South Austin, Kyle, San Marcos, Bastrop and Hutto. Call within a day of any missed visit. One more visit per episode at these 5 sites.</p></div><span class="usd">+$33K</span></li>
+          <li><div><b>Fill open slots to 90%</b><p>At Leander, Kyle, San Marcos, Dripping Springs, Bastrop and Hutto. Text reminders, a same-week waitlist and clinicians shared across nearby sites.</p></div><span class="usd">+$23K</span></li>
+          <li><div><b>Verify authorization at intake</b><p>At Kyle, San Marcos, Bastrop and Hutto, where denials run above 6% and most cite missing authorization.</p></div><span class="usd">+$5.5K</span></li>
+        </ol>
+        <div class="sum"><span>Estimated monthly net revenue</span><span>$61K, about $733K a year</span></div>
+      </div>
+    </div>
+  </section>
 
-/* churn segmented bar */
-const outcomes=[["Completed plan of care",45,"var(--s1)"],["Left before visit 4",16,"var(--s2)"],["Left at visits 4–8",13,"var(--s3)"]];
-const seg=document.getElementById('seg');
-outcomes.forEach(([n,c,col])=>{const d=document.createElement('div');d.style.flex=c;d.style.background=col;const pct=Math.round(c/74*100);d.textContent=pct+'%';
- bindTip(d,`<b>${n}</b><br>${c} episodes · ${pct}%`);seg.appendChild(d);});
-document.getElementById('segLegend').innerHTML=outcomes.map(([n,c,col])=>`<span><i style="background:${col}"></i>${n} (${c})</span>`).join('');
+  <section aria-labelledby="s5">
+    <div class="sh">
+      <span class="sn">5. Site drill-down: Hutto</span>
+      <h2 id="s5">Hutto has the lowest margin in the group. Patients leave early and one in five slots goes unfilled.</h2>
+    </div>
+    <div class="drill">
+      <div>
+        <h3>Hutto against the group, October 2026</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Hutto</th><th scope="col">Portfolio</th><th scope="col">Target</th></tr></thead>
+            <tbody><tr><th scope="row">Visits per episode</th><td class="off">9.6</td><td>11.1</td><td>12.0</td></tr><tr><th scope="row">Plan-of-care completion</th><td class="off">58%</td><td>67%</td><td>70%</td></tr><tr><th scope="row">Early drop-off (before visit 4)</th><td class="off">24%</td><td>17%</td><td>&le;15%</td></tr><tr><th scope="row">Schedule fill</th><td class="off">79%</td><td>88%</td><td>90%</td></tr><tr><th scope="row">Denial rate</th><td class="off">8.4%</td><td>5.5%</td><td>&le;5%</td></tr><tr><th scope="row">Net revenue per visit</th><td class="off">$98</td><td>$107</td><td>$108</td></tr><tr><th scope="row">Site margin</th><td class="off">4.9%</td><td>16.8%</td><td>18%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Clinician productivity</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Clinician</th><th scope="col">Visits per day</th><th scope="col">Open slots per day</th><th scope="col">Schedule fill</th></tr></thead>
+            <tbody><tr><th scope="row">PT 1</th><td>9.0</td><td>11.5</td><td class="off">78%</td></tr><tr><th scope="row">PTA 1</th><td>9.8</td><td>12.3</td><td class="off">80%</td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">Fill target is 90% for each clinician. Each could add about one visit a day before reaching it. Hutto saw 45 new patients, kept 414 visits and closed 43 episodes this month.</p>
+      </div>
+    </div>
+    <p class="fix"><b>The fix is the group playbook, applied at one site.</b> One more visit per episode is worth $4.2K a month, filling to 90% another $5.6K, and cutting denials to 5% another $1.4K. Together that is about $11K a month on $41K of net revenue.</p>
+  </section>
 
-/* productivity */
-const prod=[["PT 1",11.5,12,13],["PT 2",11.0,12,13],["PTA",13.0,14,15]];
-document.getElementById('prodBody').innerHTML=prod.map(([n,v,t,slots])=>{const fill=v/slots*100;
- return `<tr><td>${n}</td><td><b>${v.toFixed(1)}</b></td><td>${t.toFixed(0)}</td><td><div style="display:flex;justify-content:space-between;font-size:11px"><span>${fill.toFixed(0)}%</span><span style="color:var(--muted)">${slots} slots/day</span></div><div class="meter"><span style="width:${fill}%"></span><em style="left:90%"></em></div></td></tr>`;}).join('');
+  <div class="defs">
+    <p><b>Visits per episode:</b> kept visits divided by episodes of care closed in the month.</p>
+    <p><b>Plan-of-care completion:</b> share of closed episodes where the patient finished the planned visits.</p>
+    <p><b>Early drop-off:</b> share of closed episodes that ended before visit 4.</p>
+    <p><b>Schedule fill:</b> kept visits divided by open appointment slots.</p>
+    <p><b>Denial rate:</b> share of billed revenue denied on first submission.</p>
+    <p><b>Site margin:</b> net revenue less site labor, rent and direct costs, before group overhead.</p>
+  </div>
 
-/* revenue cycle minis */
-const rc=[["Collection rate","95.1%","Target ≥96% · Sep 95.4%","w"],["Days in A/R","34","Target ≤35 · Sep 37","g"],["Denial rate","7.8%","Target ≤5% · Sep 6.9%","b"]];
-const mini=a=>a.map(([k,v,t,s])=>`<div class="mini"><span class="k">${k}</span><span class="v">${v}</span>${chip(s)}<span class="t">${t}</span></div>`).join('');
-document.getElementById('rcMinis').innerHTML=mini(rc);
-const cost=[["Cost per visit","$87.6","Target ≤$90 · Sep $88.4","g"],["Rent per visit","$10.0","Target ≤$10 · Sep $10.2","g"],["Margin per visit","$16.4","$104 revenue − $87.6 cost","g"]];
-document.getElementById('costMinis').innerHTML=mini(cost);
-const exp=[["Labor",46.7,"var(--s1)"],["Rent",7.8,"var(--s2)"],["Other (billing, EMR, supplies, marketing)",13.9,"var(--s3)"]];
-const cs=document.getElementById('costSeg');
-exp.forEach(([n,v,col])=>{const d=document.createElement('div');d.style.flex=v;d.style.background=col;const pct=Math.round(v/68.4*100);d.textContent=pct+'%';
- bindTip(d,`<b>${n}</b><br>$${v.toFixed(1)}K · ${pct}% of expenses`);cs.appendChild(d);});
-document.getElementById('costLegend').innerHTML=exp.map(([n,v,col])=>`<span><i style="background:${col}"></i>${n} $${v.toFixed(1)}K</span>`).join('');
+  <footer>
+    <span>Northline Rehab Partners and every figure on this page are fictional sample data. Dollar estimates are net revenue at October rates.</span>
+    <span>Built by <a href="./">Chris King</a></span>
+  </footer>
 
-/* bottom line chart */
-const rev=[74.9,73.5,71.2,76.4,77.3,81.2], ex=[66.1,65.9,65.2,66.8,67.6,68.4];
-const W=620,H=206,L=44,R=70,T=10,B=42,y0=60,y1=85;
-const xs=i=>L+i*(W-L-R)/5, ys=v=>T+(y1-v)/(y1-y0)*(H-T-B);
-let g='';
-for(let v=y0;v<=y1;v+=5){g+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v===y0?'var(--base)':'var(--hair)'}" stroke-width="1"/><text x="${L-6}" y="${ys(v)+3}" text-anchor="end">$${v}K</text>`;}
-months.forEach((m,i)=>{const mg=((rev[i]-ex[i])/rev[i]*100).toFixed(1);g+=`<text x="${xs(i)}" y="${H-B+14}" text-anchor="middle">${m}</text><text class="${i===5?'lbl':''}" x="${xs(i)}" y="${H-4}" text-anchor="middle" style="fill:var(--ink-2)">${mg}%</text>`;});g+=`<text x="${L-6}" y="${H-4}" text-anchor="end">Margin</text>`;
-const path=a=>a.map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join(' ');
-g+=`<path d="${path(ex)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>`;
-g+=`<path d="${path(rev)}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
-[[rev,'var(--s1)'],[ex,'var(--s2)']].forEach(([a,c])=>a.forEach((v,i)=>{g+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===5?4:2.5}" fill="${c}" stroke="var(--surface)" stroke-width="2"/>`;}));
-g+=`<text class="lbl" x="${xs(5)+10}" y="${ys(81.2)+4}">Revenue $81.2K</text><text class="lbl" x="${xs(5)+10}" y="${ys(68.4)+4}">Expenses $68.4K</text>`;
-g+=`<line id="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
-g+=`<rect id="hitArea" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
-const wrap=document.getElementById('lineWrap');
-wrap.innerHTML=`<div style="overflow-x:auto"><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue and expenses by month, May to October 2026, in thousands of dollars">${g}</svg></div>`;
-const svg=wrap.querySelector('svg'),xh=svg.querySelector('#xh'),hit=svg.querySelector('#hitArea');
-hit.addEventListener('mousemove',e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
- const i=Math.max(0,Math.min(5,Math.round((p.x-L)/((W-L-R)/5))));xh.setAttribute('x1',xs(i));xh.setAttribute('x2',xs(i));xh.setAttribute('visibility','visible');
- const m=(rev[i]-ex[i])/rev[i]*100;
- showTip(e,`<b>${months[i]} 2026</b><br>Revenue $${rev[i].toFixed(1)}K<br>Expenses $${ex[i].toFixed(1)}K<br>Margin ${m.toFixed(1)}%`);});
-hit.addEventListener('mouseleave',()=>{xh.setAttribute('visibility','hidden');hideTip();});
-})();
-</script>
+</main>
 </body>
 </html>

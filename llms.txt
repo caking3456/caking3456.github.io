@@ -16,7 +16,7 @@
 
 ## Projects
 - Stratify Performance Lab: a coaching app for busy executives, built around a 60-second movement screen (live demo)
-- PT clinic scorecard: a one-page monthly KPI scorecard for an outpatient physical therapy clinic, on sample data (live): https://chris-king.pages.dev/pt-clinic-scorecard.html
+- Multi-site PT scorecard: a monthly scorecard for a 12-site outpatient physical therapy group, with a site league table, dollar levers and a site drill-down, on sample data (live): https://chris-king.pages.dev/pt-clinic-scorecard.html
 
 ## Contact
 - Email: caking3456@gmail.com
