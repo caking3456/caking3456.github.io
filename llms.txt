@@ -1,31 +1,22 @@
 # Chris King
 
-Austin, Texas. Strategy, operations and analytics.
+Austin, Texas. Physical therapist turned growth analyst.
 
 [Personal site](https://chris-king.pages.dev/)
 
-I help leaders decide where to focus first. I draw on my experience leading teams and analyzing business performance to recommend practical ways to improve productivity and profitability.
+I find which part of a business needs attention first, and what to change. I've led clinical teams and built reporting for more than 650 clinical staff. Now I compare performance across teams and sites and recommend what to fix first.
 
 As a physical therapist in Central Texas, I learned to look beyond where it hurts. I carried that habit into management, first leading eight therapists and later a nationwide team of 19 nurses.
 
-When someone missed a target, I had to decide whether to coach the person or change how the work reached them. I founded an analytics team and built dashboards for more than 650 clinical staff to help managers investigate questions like that.
+When someone missed a target, I had to decide whether to coach the person or change how the work reached them. I founded an analytics team and built dashboards for more than 650 clinical staff to help managers answer questions like that.
 
-That experience still shapes how I approach growth analytics. When I see a pattern in the numbers, I ask the people closest to the work what might explain it. Their perspective shapes what I recommend.
+I still work that way in growth analytics. When I see a pattern in the numbers, I ask the people closest to the work what might explain it, and their answers go into what I recommend.
 
-I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and profitability. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.
+## Work
 
-I built reporting that put productivity and quality side by side. Before a coaching conversation, I’d look at whether the whole team saw a change in workload and which types of work took longer.
-
-In this 12-site simulation, I compare scheduling, billing and payroll data to estimate the financial value of different interventions. The lowest-ranked clinic and the largest opportunity can be two different places.
-
-I built Stratify to give lifters one clear cue for their next set. It analyzes each rep from a phone video using criteria I developed as a physical therapist, including depth, tempo and knee position. The video stays on your device.
-
-I always enjoy comparing notes on leading teams and what makes growth sustainable.
-
-## Projects
-
-- [Stratify Performance Lab](https://stratify-performance.com/)
-- [Multi-site PT scorecard](https://chris-king.pages.dev/pt-clinic-scorecard.html)
+- [12-site PT scorecard](https://chris-king.pages.dev/pt-clinic-scorecard.html): a monthly scorecard for a fictional group of 12 physical therapy clinics, built from scheduling, billing and payroll data. It puts a dollar value on each fix.
+- [Stratify Performance Lab](https://stratify-performance.com/): gives lifters one clear cue for their next set, from a phone video, using standards I wrote as a physical therapist.
+- Performance reporting for distributed teams: reporting that put productivity and quality side by side, used before coaching conversations.
 
 ## Contact
 
