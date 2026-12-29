@@ -4,15 +4,15 @@ Austin, Texas. Strategy, operations and analytics.
 
 [Personal site](https://chris-king.pages.dev/)
 
-I help leaders decide where to focus first. I draw on my experience leading teams and analyzing business performance to recommend practical ways to improve productivity and profitability.
+I help leaders decide where to focus first. Drawing on years of leading teams and analyzing business performance, I separate the symptoms from the cause and recommend practical ways to improve productivity and profitability.
 
-As a physical therapist in Central Texas, I learned to look beyond where it hurts. I carried that habit into management, first leading eight therapists and later a nationwide team of 19 nurses.
+As a physical therapist in Central Texas, I learned to find the root cause before treating anything. I listened closely, asked questions and watched patients move, then looked for patterns and tested each hypothesis until I could separate the real problem from what was only on the surface. I carried that habit into management, first leading eight therapists and later a nationwide team of 19 nurses.
 
-When someone missed a target, I had to decide whether to coach the person or change how the work reached them. I founded an analytics team and built dashboards for more than 650 clinical staff to help managers investigate questions like that.
+Teams show symptoms too: a missed target, a backlog that keeps growing, a month that comes in short. When someone missed a target, I had to decide whether to coach the person or change how the work reached them. To help managers answer questions like that, I founded an analytics team and built dashboards for more than 650 clinical staff.
 
-That experience still shapes how I approach growth analytics. When I see a pattern in the numbers, I ask the people closest to the work what might explain it. Their perspective shapes what I recommend.
+I bring the same approach to growth analytics. When the numbers dip, I treat it like a symptom: I look for patterns, test what might explain it and ask the people closest to the work what they're seeing until the root cause is clear. That's what shapes my recommendations.
 
-I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and profitability. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.
+I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and margins. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.
 
 I built reporting that put productivity and quality side by side. Before a coaching conversation, I’d look at whether the whole team saw a change in workload and which types of work took longer.
 
@@ -26,6 +26,10 @@ I always enjoy comparing notes on leading teams and what makes growth sustainabl
 
 - [Stratify Performance Lab](https://stratify-performance.com/)
 - [Multi-site PT scorecard](https://chris-king.pages.dev/pt-clinic-scorecard.html)
+
+## Working with me
+
+I am open to hearing about collaborations. Email is the best way to reach me, and I reply personally.
 
 ## Contact
 
