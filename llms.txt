@@ -12,7 +12,7 @@ Teams show symptoms too: a missed target, a backlog that keeps growing, a month 
 
 I bring the same approach to growth analytics. When the numbers dip, I treat it like a symptom: I look for patterns, test what might explain it and ask the people closest to the work what they're seeing until the root cause is clear. That's what shapes my recommendations.
 
-I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and profitability. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.
+I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and margins. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.
 
 I built reporting that put productivity and quality side by side. Before a coaching conversation, I’d look at whether the whole team saw a change in workload and which types of work took longer.
 
