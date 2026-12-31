@@ -81,6 +81,27 @@ footer .where{margin-top:28px;font-size:15px}
   h3{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.top,.top nav{flex-wrap:wrap}
+header :focus-visible{outline-color:white}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-bottom:36px}
+.metrics div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid #60728d;padding-top:12px}
+.metrics dd{font-size:32px;font-weight:700}
+.metrics dt{color:#d6dfed;font-size:15px}
+.feature{padding-top:36px}
+.model{background:var(--sand);color:var(--navy);padding:18px 22px;margin-top:20px;max-width:43em;border-radius:8px}
+.model summary{cursor:pointer;font-weight:600}
+.model p,.model label{display:block;color:var(--carbon);margin-top:16px}
+.model output{float:right;font-weight:700}
+.model input{width:100%;accent-color:var(--navy);height:32px}
+#comparison{font-weight:600;color:var(--navy)}
+@media(max-width:620px){
+.metrics{grid-template-columns:1fr;gap:10px;padding-bottom:24px}
+.metrics div{flex-direction:row-reverse;align-items:center;gap:12px;padding-top:10px}
+.metrics dd{font-size:23px;min-width:64px}
+.metrics dt{font-size:14px}
+.top nav{gap:12px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -97,25 +118,49 @@ footer .where{margin-top:28px;font-size:15px}
   </div>
   <div class="wrap hero">
     <h1>The Anatomy of a Business</h1>
-    <p class="who">Physical therapist turned growth analyst, Austin, Texas</p>
-    <p>I help leaders decide where to focus first. Drawing on years of leading teams and analyzing business performance, I separate the symptoms from the cause and recommend practical ways to improve productivity and profitability.</p>
+    <p class="who">Building better systems for business and human performance.</p>
+    <p>I’m Chris King, a physical therapist turned operations leader and growth analyst based in Austin, Texas. I help leaders understand what drives performance, decide where to focus and put improvements into practice.</p>
     <a class="btn" href="#work">Explore my work</a>
   </div>
+  <dl class="wrap metrics" aria-label="Clinical operations and analytics experience">
+    <div><dt>Clinical staff supported by scorecards</dt><dd>650+</dd></div>
+    <div><dt>Nurses I managed nationwide</dt><dd>19</dd></div>
+    <div><dt>People on the analytics team I built</dt><dd>4</dd></div>
+  </dl>
 </header>
 
 <main>
   <section id="story" class="story">
     <div class="wrap"><div>
       <h2>What I learned from leading teams</h2>
-      <p>As a physical therapist in Central Texas, I learned to find the root cause before treating anything. I listened closely, asked questions and watched patients move, then looked for patterns and tested each hypothesis until I could separate the real problem from what was only on the surface. I carried that habit into management, first leading eight therapists and later a nationwide team of 19 nurses.</p>
-      <p>Teams show symptoms too: a missed target, a backlog that keeps growing, a month that comes in short. When someone missed a target, I had to decide whether to coach the person or change how the work reached them. To help managers answer questions like that, I founded an analytics team and built dashboards for more than 650 clinical staff.</p>
-      <p>I bring the same approach to growth analytics. When the numbers dip, I treat it like a symptom: I look for patterns, test what might explain it and ask the people closest to the work what they're seeing until the root cause is clear. That's what shapes my recommendations.</p>
+      <p>As a physical therapist in Central Texas, I learned to listen, watch how people moved and test what might explain their symptoms. I carried that habit into management, first leading eight therapists and later a nationwide team of 19 nurses.</p>
+      <p>When someone missed a target, I had to decide whether to coach the person or change how work reached them. To help other managers make that call, I built a four-person analytics team. We developed dashboards for more than 650 clinical staff.</p>
+      <p>Today I work in growth analytics in the real estate industry. I study past performance to find opportunities to improve productivity and profitability, then recommend what to change and how to measure the results.</p>
     </div></div>
   </section>
 
   <section id="work">
     <div class="wrap">
       <h2>Decisions behind the numbers</h2>
+      <article class="item">
+        <h3>Business growth and profitability</h3>
+        <p>I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and margins. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.</p>
+      <details class="model">
+          <summary>Compare two ways to grow profit</summary>
+          <p>Illustrative figures for a service business completing 1,000 jobs a month at $200 per job. Each additional job contributes $60 after variable costs. Assume spare capacity and unchanged fixed costs.</p>
+          <label for="volume">Additional jobs per month <output id="jobs" for="volume">50</output></label>
+          <input id="volume" type="range" min="0" max="150" step="5" value="50">
+          <label for="savings">Savings per existing job <output id="unit" for="savings">$4</output></label>
+          <input id="savings" type="range" min="0" max="10" value="4">
+          <p id="comparison" aria-live="polite"></p>
+          <p>Before choosing, I’d check whether the team can handle more jobs and whether a faster process preserves quality. Then I’d compare implementation costs.</p>
+        </details>
+      </article>
+      <article class="item">
+        <h3>Multi-site performance scorecard</h3>
+        <p>In this simulation, three of 12 clinics account for 54% of the gap to target margins. I compare scheduling, billing and payroll data to decide where to intervene first and estimate the financial impact.</p>
+        <a href="https://chris-king.pages.dev/pt-clinic-scorecard.html">Open the sample scorecard</a>
+      </article>
       <article class="feature">
         <div>
           <h3>Stratify Performance Lab</h3>
@@ -125,17 +170,8 @@ footer .where{margin-top:28px;font-size:15px}
         <video src="stratify-clip.mp4" poster="stratify-clip-poster.webp" width="540" height="960" autoplay muted loop playsinline preload="metadata" aria-label="Stratify reviewing three of Chris's sets: a goblet squat from the front and side, and a dumbbell Romanian deadlift, each with tracked joints and one cue."></video>
       </article>
       <article class="item">
-        <h3>Where can we make the biggest difference?</h3>
-        <p>I analyze historical performance to spot recurring gaps and identify where a change could have the greatest impact on productivity and margins. I weigh the potential gains against the effort involved, then recommend what to tackle first, how to put it into practice and how to measure progress.</p>
-      </article>
-      <article class="item">
-        <h3>Performance reporting for distributed teams</h3>
-        <p>I built reporting that put productivity and quality side by side. Before a coaching conversation, I’d look at whether the whole team saw a change in workload and which types of work took longer.</p>
-      </article>
-      <article class="item">
-        <h3>Which clinic deserves attention first?</h3>
-        <p>In this 12-site simulation, I compare scheduling, billing and payroll data to estimate the financial value of different interventions. The lowest-ranked clinic and the largest opportunity can be two different places.</p>
-        <a href="https://chris-king.pages.dev/pt-clinic-scorecard.html">Open the sample scorecard</a>
+        <h3>Enterprise performance reporting</h3>
+        <p>My team built scorecards that put productivity and quality side by side for managers across the country. Before a coaching conversation, I’d look at whether the whole team saw a change in workload and which types of work took longer.</p>
       </article>
     </div>
   </section>
@@ -144,10 +180,23 @@ footer .where{margin-top:28px;font-size:15px}
 <footer id="connect">
   <div class="wrap">
     <h2>Let’s connect.</h2>
-    <p>I always enjoy comparing notes on leading teams and what makes growth sustainable.</p>
-    <div class="links"><a href="mailto:caking3456@gmail.com">Email me</a><a href="https://www.linkedin.com/in/chris-king90">LinkedIn</a></div>
+    <p>If you’re weighing where to invest, trying to understand a drop in productivity or building a practical AI tool, I’d enjoy hearing what you’re working on.</p>
+    <div class="links"><a data-contact="email" href="mailto:caking3456@gmail.com">Email me</a><a data-contact="linkedin" href="https://www.linkedin.com/in/chris-king90">LinkedIn</a><a data-contact="x" href="https://x.com/chris_king345">X</a></div>
     <p class="where">Chris King, Austin, Texas</p>
   </div>
 </footer>
+<script>
+const model = document.querySelector('.model');
+const dollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function compareOptions(){
+  const jobs = document.getElementById('volume').valueAsNumber;
+  const savings = document.getElementById('savings').valueAsNumber;
+  document.getElementById('jobs').value = jobs;
+  document.getElementById('unit').value = dollars.format(savings);
+  document.getElementById('comparison').textContent = 'Monthly profit gain before implementation costs: ' + dollars.format(jobs*60) + ' from additional jobs versus ' + dollars.format(savings*1000) + ' from lower costs.';
+}
+model.addEventListener('input',compareOptions);
+compareOptions();
+</script>
 </body>
 </html>
